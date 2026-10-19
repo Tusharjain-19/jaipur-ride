@@ -21,6 +21,7 @@ const translations: TranslationDict = {
   navFeatures: { en: "Features", hi: "विशेषताएं" },
   navDownload: { en: "Download App", hi: "ऐप डाउनलोड करें" },
   navSimulator: { en: "Simulator", hi: "सिम्युलेटर" },
+  navSimulation: { en: "Simulation", hi: "सिम्युलेटर" },
   navAbout: { en: "About Us", hi: "हमारे बारे में" },
   navContact: { en: "Contact", hi: "संपर्क" },
   navFaq: { en: "FAQ", hi: "अक्सर पूछे जाने वाले सवाल" },
@@ -29,6 +30,7 @@ const translations: TranslationDict = {
   navChangelog: { en: "Changelog", hi: "बदलाव सूची" },
   navPrivacy: { en: "Privacy Policy", hi: "गोपनीयता नीति" },
   navTerms: { en: "Terms & Conditions", hi: "नियम एवं शर्तें" },
+  navSmartCard: { en: "Smart Card & Pass", hi: "स्मार्ट कार्ड एवं पास" },
 
   // General Buttons
   btnTryOnline: { en: "Try Online Simulator", hi: "ऑनलाइन सिम्युलेटर आज़माएं" },
@@ -123,12 +125,18 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const savedLanguage = localStorage.getItem("jaipur-ride-locale") as Language;
     if (savedLanguage === "en" || savedLanguage === "hi") {
       setLanguageState(savedLanguage);
+      if (typeof document !== "undefined") {
+        document.documentElement.lang = savedLanguage === "hi" ? "hi-IN" : "en-IN";
+      }
     }
   }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     localStorage.setItem("jaipur-ride-locale", lang);
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang === "hi" ? "hi-IN" : "en-IN";
+    }
   };
 
   const t = (key: string): string => {

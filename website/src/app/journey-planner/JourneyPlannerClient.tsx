@@ -6,6 +6,10 @@ import { Smartphone, ShieldAlert, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 
+interface SimulatorWindow {
+  setTheme?: (theme: string) => void;
+}
+
 export default function JourneyPlannerClient() {
   const { t, language } = useLanguage();
   const { theme } = useTheme();
@@ -16,7 +20,7 @@ export default function JourneyPlannerClient() {
     const iframe = document.querySelector("iframe");
     if (iframe && iframe.contentWindow) {
       try {
-        const win = iframe.contentWindow as any;
+        const win = iframe.contentWindow as unknown as SimulatorWindow;
         if (typeof win.setTheme === "function") {
           win.setTheme(theme);
         }
@@ -30,7 +34,7 @@ export default function JourneyPlannerClient() {
     const iframe = e.currentTarget;
     if (iframe && iframe.contentWindow) {
       try {
-        const win = iframe.contentWindow as any;
+        const win = iframe.contentWindow as unknown as SimulatorWindow;
         if (typeof win.setTheme === "function") {
           win.setTheme(theme);
         }
@@ -167,7 +171,7 @@ export default function JourneyPlannerClient() {
               {/* URL Address Bar */}
               <div className="bg-white dark:bg-navy-card/85 text-[11px] text-foreground/50 border border-light-border dark:border-white/5 px-4 py-1.5 rounded-xl w-3/5 text-center truncate flex items-center justify-center space-x-1.5 font-medium select-none shadow-inner">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span>jaipurride.com/simulator</span>
+                <span>jaipurride.vercel.app/simulator</span>
               </div>
 
               {/* Action buttons */}
@@ -189,6 +193,7 @@ export default function JourneyPlannerClient() {
                 className="absolute inset-0 w-full h-full border-none"
                 title="Jaipur Ride Route Simulator"
                 allow="geolocation"
+                loading="lazy"
                 onLoad={handleIframeLoad}
               />
             </div>

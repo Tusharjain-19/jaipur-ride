@@ -73,7 +73,7 @@ export default function FaqAccordion({
               >
                 <span>{item.question}</span>
                 <ChevronDown
-                  className={`w-4 h-4 text-brand-pink shrink-0 transition-transform duration-300 ${
+                  className={`w-4 h-4 text-brand-pink shrink-0 chevron-spring ${
                     isOpen ? "rotate-180" : ""
                   }`}
                 />

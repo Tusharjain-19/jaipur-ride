@@ -1,21 +1,24 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 
 interface LogoProps {
   className?: string;
   size?: number;
+  href?: string;
 }
 
-export default function Logo({ className = "", size = 36 }: LogoProps) {
-  return (
+export default function Logo({ className = "", size = 36, href = "/" }: LogoProps) {
+  const svgContent = (
     <svg
       width={size}
       height={size}
       viewBox="0 0 100 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`${className} transition-transform duration-300 hover:scale-105`}
+      className={`${className} transition-transform duration-300 hover:scale-105 select-none`}
+      aria-label="Jaipur Ride Logo"
     >
       <defs>
         <linearGradient id="logoPinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -98,4 +101,14 @@ export default function Logo({ className = "", size = 36 }: LogoProps) {
       <circle cx="54" cy="65.5" r="1.2" fill="#fbbf24" />
     </svg>
   );
+
+  if (href) {
+    return (
+      <Link href={href} aria-label="Jaipur Ride Home" className="inline-block cursor-pointer">
+        {svgContent}
+      </Link>
+    );
+  }
+
+  return svgContent;
 }

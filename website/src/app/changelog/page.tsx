@@ -1,5 +1,4 @@
 import React from "react";
-import { GitCommit, Sparkles, Shield, Bookmark } from "lucide-react";
 
 export const metadata = {
   title: "Changelog - Jaipur Ride",

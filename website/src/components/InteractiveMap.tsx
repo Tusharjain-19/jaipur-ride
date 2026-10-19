@@ -3,8 +3,9 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import stationsData from "@/data/stations.json";
-import { Search, Train, Info, MapPin, ArrowRight, Eye } from "lucide-react";
+import { Search, MapPin, Eye } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface Station {
   id: string;
@@ -37,6 +38,9 @@ const stationCoordinates: Record<string, { x: number; y: number }> = {
 };
 
 export default function InteractiveMap() {
+  const { language } = useLanguage();
+  const isEn = language === "en";
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedId, setSelectedId] = useState("J08"); // Default to Sindhi Camp
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -50,7 +54,7 @@ export default function InteractiveMap() {
     return stations.filter(
       (s) =>
         s.name.toLowerCase().includes(query) ||
-        s.nameHi.includes(query) ||
+        (s.nameHi && s.nameHi.includes(query)) ||
         s.code.toLowerCase().includes(query)
     );
   }, [searchQuery, stations]);
@@ -65,6 +69,22 @@ export default function InteractiveMap() {
     return filteredStations.some((s) => s.id === id);
   };
 
+  const translateFacility = (fac: string) => {
+    if (isEn) return fac;
+    const map: Record<string, string> = {
+      "Toilets": "शौचालय",
+      "Escalator": "एस्केलेटर",
+      "Elevator": "लिफ्ट",
+      "Ticket Counter": "टिकट काउंटर",
+      "Smart Card Recharge": "कार्ड रिचार्ज",
+      "Wheelchair Access": "व्हीलचेयर एक्सेस",
+      "Parking": "पार्किंग",
+      "CCTV": "सीसीटीवी",
+      "First Aid": "प्राथमिक उपचार"
+    };
+    return map[fac] || fac;
+  };
+
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 bg-white dark:bg-navy-dark rounded-3xl p-6 border border-light-border dark:border-navy-border/40 shadow-xl shadow-slate-200/50 dark:shadow-none">
       {/* Sidebar - search & details */}
@@ -74,18 +94,18 @@ export default function InteractiveMap() {
             <Search className="absolute left-4 top-3.5 h-5 w-5 text-foreground/45" />
             <input
               type="text"
-              placeholder="Search station (e.g. Sindhi Camp)..."
+              placeholder={isEn ? "Search station (e.g. Sindhi Camp)..." : "स्टेशन खोजें (उदा. सिंधी कैंप)..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-11 pr-4 py-3 bg-light-accent dark:bg-navy-card border border-light-border dark:border-navy-border/40 rounded-xl text-sm focus:outline-none focus:border-brand-pink transition-colors text-foreground"
             />
           </div>
 
-          <div className="text-xs text-foreground/60 flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-brand-pink inline-block"></span>
-            <span>Pink Line (Mansarovar ↔ Badi Chaupar)</span>
-            <span className="w-2 h-2 rounded-full border border-dashed border-foreground/60 inline-block ml-4"></span>
-            <span>Dashed = Underground</span>
+          <div className="text-xs text-foreground/60 flex items-center space-x-2 flex-wrap gap-y-1">
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-pink inline-block animate-pulse-ring"></span>
+            <span>{isEn ? "Pink Line (Mansarovar ↔ Badi Chaupar)" : "पिंक लाइन (मानसरोवर ↔ बड़ी चौपड़)"}</span>
+            <span className="w-2 h-2 rounded-full border border-dashed border-foreground/60 inline-block ml-3"></span>
+            <span>{isEn ? "Dashed = Underground" : "डैश = भूमिगत"}</span>
           </div>
         </div>
 
@@ -105,44 +125,44 @@ export default function InteractiveMap() {
                     {selectedStation.code}
                   </span>
                   <h3 className="font-heading font-bold text-2xl text-foreground">
-                    {selectedStation.name}
+                    {isEn ? selectedStation.name : selectedStation.nameHi}
                   </h3>
                   <p className="text-sm text-foreground/65 font-medium">
-                    {selectedStation.nameHi}
+                    {isEn ? selectedStation.nameHi : selectedStation.name}
                   </p>
                 </div>
                 <div className="text-right">
                   <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-foreground/10 text-foreground">
-                    {selectedStation.type}
+                    {isEn ? selectedStation.type : (selectedStation.type === "Elevated" ? "एलिवेटेड" : "भूमिगत")}
                   </span>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4 my-6 text-sm">
                 <div>
-                  <p className="text-foreground/50 text-xs">First Train</p>
+                  <p className="text-foreground/50 text-xs">{isEn ? "First Train" : "पहली ट्रेन"}</p>
                   <p className="font-semibold text-foreground">{selectedStation.timings.firstTrain} AM</p>
                 </div>
                 <div>
-                  <p className="text-foreground/50 text-xs">Last Train</p>
+                  <p className="text-foreground/50 text-xs">{isEn ? "Last Train" : "आखिरी ट्रेन"}</p>
                   <p className="font-semibold text-foreground">{selectedStation.timings.lastTrain} PM</p>
                 </div>
               </div>
 
               <div>
-                <p className="text-xs text-foreground/50 mb-2">Facilities</p>
+                <p className="text-xs text-foreground/50 mb-2">{isEn ? "Facilities" : "सुविधाएं"}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedStation.facilities.slice(0, 4).map((fac) => (
                     <span
                       key={fac}
-                      className="text-xs px-2 py-1 bg-white dark:bg-navy-accent/25 border border-light-border dark:border-navy-border/20 rounded-lg text-foreground/80"
+                      className="text-xs px-2 py-1 bg-white dark:bg-navy-accent/25 border border-light-border dark:border-navy-border/20 rounded-lg text-foreground/80 font-medium"
                     >
-                      {fac}
+                      {translateFacility(fac)}
                     </span>
                   ))}
                   {selectedStation.facilities.length > 4 && (
                     <span className="text-xs px-2 py-1 bg-white dark:bg-navy-accent/25 border border-light-border dark:border-navy-border/20 rounded-lg text-foreground/50">
-                      +{selectedStation.facilities.length - 4} more
+                      +{selectedStation.facilities.length - 4} {isEn ? "more" : "और"}
                     </span>
                   )}
                 </div>
@@ -152,19 +172,19 @@ export default function InteractiveMap() {
             <div className="grid grid-cols-2 gap-3 mt-6">
               <Link
                 href={`/metro-stations/${selectedStation.id}`}
-                className="flex items-center justify-center space-x-1.5 px-3 py-2 bg-brand-pink hover:bg-brand-pink-dark text-white rounded-xl text-xs font-semibold transition-all hover:scale-[1.02]"
+                className="flex items-center justify-center space-x-1.5 px-3 py-2 bg-brand-pink hover:bg-brand-pink-dark text-white rounded-xl text-xs font-semibold transition-all hover:scale-[1.02] btn-magnetic"
               >
                 <Eye className="w-3.5 h-3.5" />
-                <span>Station Info</span>
+                <span>{isEn ? "Station Info" : "स्टेशन विवरण"}</span>
               </Link>
               <a
                 href={selectedStation.location.mapsLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center space-x-1.5 px-3 py-2 bg-light-bg dark:bg-navy-accent/30 hover:bg-light-border dark:hover:bg-navy-accent text-foreground rounded-xl text-xs font-semibold transition-all border border-light-border dark:border-navy-border/40"
+                className="flex items-center justify-center space-x-1.5 px-3 py-2 bg-light-bg dark:bg-navy-accent/30 hover:bg-light-border dark:hover:bg-navy-accent text-foreground rounded-xl text-xs font-semibold transition-all border border-light-border dark:border-navy-border/40 btn-magnetic"
               >
                 <MapPin className="w-3.5 h-3.5 text-brand-pink" />
-                <span>Google Maps</span>
+                <span>{isEn ? "Google Maps" : "गूगल मैप्स"}</span>
               </a>
             </div>
           </motion.div>
@@ -174,10 +194,10 @@ export default function InteractiveMap() {
       {/* SVG Canvas Map Container with fixed Left-Align Scrollable Wrapper */}
       <div className="lg:col-span-2 space-y-2">
         <div className="text-[11px] text-foreground/50 flex items-center justify-between px-1 lg:hidden">
-          <span>← Swipe horizontally to view all stations (Mansarovar to Badi Chaupar) →</span>
+          <span>{isEn ? "← Swipe horizontally to view all stations (Mansarovar to Badi Chaupar) →" : "← सभी 11 स्टेशनों को देखने के लिए स्वाइप करें →"}</span>
         </div>
-        <div className="w-full bg-light-bg/50 dark:bg-navy-deep/40 rounded-2xl overflow-x-auto min-h-[300px] border border-light-border dark:border-navy-border/20 p-2 sm:p-4 scrollbar-thin">
-          <div className="min-w-[800px] w-full flex justify-start lg:justify-center items-center py-2">
+        <div className="w-full bg-light-bg/50 dark:bg-navy-deep/40 rounded-2xl overflow-x-auto min-h-75 border border-light-border dark:border-navy-border/20 p-2 sm:p-4 scrollbar-thin">
+          <div className="min-w-200 w-full flex justify-start lg:justify-center items-center py-2">
             <svg
               viewBox="0 0 1020 350"
               className="w-full h-auto select-none shrink-0"
@@ -204,6 +224,16 @@ export default function InteractiveMap() {
                 strokeLinecap="round"
                 className="drop-shadow-[0_2px_8px_rgba(236,72,153,0.3)]"
               />
+              {/* Moving Metro Track Flow Dash Animation */}
+              <path
+                d="M 95 120 H 655"
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                className="animate-track-flow opacity-75"
+              />
+
               {/* Underground transition path (Sindhi Camp J08 to Badi Chaupar J11) */}
               <path
                 d="M 655 120 C 695 120, 705 180, 745 180 C 785 180, 795 240, 835 240 H 925"
@@ -213,6 +243,16 @@ export default function InteractiveMap() {
                 strokeDasharray="10 8"
                 strokeLinecap="round"
                 className="drop-shadow-[0_2px_8px_rgba(236,72,153,0.3)]"
+              />
+              {/* Moving Metro Track Flow Dash Animation for Underground */}
+              <path
+                d="M 655 120 C 695 120, 705 180, 745 180 C 785 180, 795 240, 835 240 H 925"
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="2.5"
+                strokeDasharray="8 6"
+                strokeLinecap="round"
+                className="animate-track-flow opacity-75"
               />
 
               {/* Station Labels and Circles */}
@@ -252,7 +292,7 @@ export default function InteractiveMap() {
                       fill="none"
                       stroke="#EC4899"
                       strokeWidth="2"
-                      className="transition-all duration-300 ease-out opacity-75"
+                      className={`transition-all duration-300 ease-out opacity-75 ${isSelected ? "animate-pulse-ring" : ""}`}
                     />
 
                     {/* Inner Core Circle */}
@@ -280,7 +320,7 @@ export default function InteractiveMap() {
                           : "fill-foreground/90 dark:fill-white/80"
                       }`}
                     >
-                      {st.name}
+                      {isEn ? st.name : st.nameHi}
                     </text>
 
                     {/* Subtext type under */}

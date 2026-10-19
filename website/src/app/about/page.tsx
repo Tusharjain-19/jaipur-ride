@@ -1,5 +1,5 @@
 import React from "react";
-import { Info, Calendar, Target, ShieldCheck, Milestone, Users } from "lucide-react";
+import { Target, ShieldCheck, Milestone } from "lucide-react";
 
 export const metadata = {
   title: "About Jaipur Ride - Our Story & Roadmap",
@@ -75,7 +75,7 @@ export default function AboutPage() {
           {timeline.map((item, idx) => (
             <div key={idx} className="relative group">
               {/* timeline node dot */}
-              <div className="absolute left-[-30px] top-1.5 w-4 h-4 rounded-full border-2 border-brand-pink bg-white dark:bg-navy-deep group-hover:scale-110 transition-transform"></div>
+              <div className="absolute -left-7.5 top-1.5 w-4 h-4 rounded-full border-2 border-brand-pink bg-white dark:bg-navy-deep group-hover:scale-110 transition-transform"></div>
 
               <div className="space-y-1">
                 <span className="text-xs font-bold text-brand-pink tracking-wider uppercase">{item.year}</span>

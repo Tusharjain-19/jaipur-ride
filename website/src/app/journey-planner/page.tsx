@@ -3,14 +3,15 @@ import { Metadata } from "next";
 import JourneyPlannerClient from "./JourneyPlannerClient";
 
 export const metadata: Metadata = {
-  title: "Jaipur Metro Route Planner & Journey Tracker",
-  description: "Plan your trip on the Jaipur Metro Pink Line. Calculate travel times, ticket pricing, platform directions, and track stations from Mansarovar to Badi Chaupar online.",
+  title: "Jaipur Metro Route Planner 2026: Journey & Fare Calculator | यात्रा योजनाकार",
+  description: "Plan your Jaipur Metro trip online: Station-to-station route, travel time, platform guide, and ticket prices from Mansarovar to Badi Chaupar. जयपुर मेट्रो रूट व यात्रा योजनाकार।",
   keywords: [
     "jaipur metro route planner",
     "jaipur metro journey planner",
+    "jaipur metro trip planner",
     "jaipur metro route tracker",
-    "jaipur metro track train",
-    "jaipur metro map route"
+    "जयपुर मेट्रो रूट प्लानर",
+    "जयपुर मेट्रो यात्रा प्लानर"
   ]
 };
 

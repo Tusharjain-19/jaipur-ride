@@ -48,7 +48,7 @@ export default function FaqClient({ initialFaqs, language }: FaqClientProps) {
       <div className="space-y-4">
         {filteredFaqs.length === 0 ? (
           <div className="p-8 text-center text-sm text-foreground/50 bg-white dark:bg-navy-dark rounded-2xl border border-light-border dark:border-navy-border/40">
-            No FAQs match your search query. Try searching for "timing", "fare", "card", or "student".
+            No FAQs match your search query. Try searching for &quot;timing&quot;, &quot;fare&quot;, &quot;card&quot;, or &quot;student&quot;.
           </div>
         ) : (
           filteredFaqs.map((faq) => (
@@ -61,7 +61,7 @@ export default function FaqClient({ initialFaqs, language }: FaqClientProps) {
                   <HelpCircle className="w-5 h-5 text-brand-pink/50 group-open:text-brand-pink shrink-0" />
                   <span>{language === "en" ? faq.question : faq.questionHi}</span>
                 </h3>
-                <span className="transition-transform duration-200 group-open:-rotate-180 shrink-0 text-brand-pink ml-2">
+                <span className="chevron-spring group-open:-rotate-180 shrink-0 text-brand-pink ml-2 inline-block">
                   <svg
                     fill="none"
                     height="20"

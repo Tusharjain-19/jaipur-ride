@@ -15,7 +15,6 @@ import {
   ChevronRight,
   Download,
   Activity,
-  ArrowLeft,
   Copy,
   HelpCircle,
   Ticket,
@@ -442,7 +441,7 @@ export default function StationDetailsClient({ station, attractions }: StationDe
           </div>
 
           {/* Quick Marketing CTA */}
-          <div className="bg-linear-to-br from-navy-dark to-navy-accent text-white rounded-3xl p-6 border border-navy-border shadow-xl space-y-6">
+          <div className="bg-white dark:bg-linear-to-br dark:from-navy-dark dark:to-navy-accent text-slate-900 dark:text-white rounded-3xl p-6 border border-light-border dark:border-navy-border shadow-xl space-y-6">
             <div className="space-y-2">
               <span className="px-2 py-0.5 rounded bg-brand-pink text-white font-bold text-[9px] uppercase tracking-wider">
                 {isEn ? "Android Feature Only" : "केवल एंड्रॉइड ऐप सुविधा"}
@@ -450,7 +449,7 @@ export default function StationDetailsClient({ station, attractions }: StationDe
               <h3 className="font-heading font-bold text-xl leading-snug">
                 {isEn ? "Never Miss Your Stop Again!" : "अपना स्टेशन कभी न चूकें!"}
               </h3>
-              <p className="text-xs text-white/80 leading-relaxed font-sans">
+              <p className="text-xs text-slate-600 dark:text-white/80 leading-relaxed font-sans">
                 {isEn 
                   ? "Download the Jaipur Ride Android app to experience automatic location-based vibrating reminders."
                   : "स्वचालित स्थान-आधारित कंपन अनुस्मारक का अनुभव करने के लिए जयपुर राइड एंड्रॉइड ऐप डाउनलोड करें।"}
@@ -458,7 +457,7 @@ export default function StationDetailsClient({ station, attractions }: StationDe
             </div>
             <Link
               href="/download"
-              className="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-brand-pink hover:bg-brand-pink-dark rounded-xl text-xs font-bold transition-all shadow-md"
+              className="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-brand-pink hover:bg-brand-pink-dark rounded-xl text-xs font-bold text-white transition-all shadow-md cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>{t("btnDownloadApp")}</span>

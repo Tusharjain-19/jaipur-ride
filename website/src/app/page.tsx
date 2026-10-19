@@ -10,7 +10,8 @@ import faqData from "@/data/faq.json";
 import tourismData from "@/data/tourism.json";
 import seoDb from "@/data/seo-knowledge-base.json";
 import { useLanguage } from "@/context/LanguageContext";
-import PhoneMockup from "@/components/PhoneMockup";
+import dynamic from "next/dynamic";
+import MobileTransitHub from "@/components/MobileTransitHub";
 import {
   Train as TrainIcon,
   MapPin,
@@ -20,6 +21,18 @@ import {
   Shield,
   Check
 } from "lucide-react";
+
+const PhoneMockup = dynamic(() => import("@/components/PhoneMockup"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-80 h-145 rounded-[48px] bg-white/50 dark:bg-navy-card/50 border border-slate-200 dark:border-navy-border/50 animate-pulse flex flex-col items-center justify-center p-6 space-y-3">
+      <div className="w-12 h-12 rounded-2xl bg-brand-pink/15 flex items-center justify-center text-brand-pink">
+        <TrainIcon className="w-6 h-6 animate-pulse" />
+      </div>
+      <p className="text-xs text-foreground/50 font-bold">Loading Interactive Simulator...</p>
+    </div>
+  ),
+});
 
 export default function Home() {
   const { t, language } = useLanguage();
@@ -422,9 +435,19 @@ export default function Home() {
       {/* 1. ROYAL JAIPUR HERO SECTION */}
       <section className="relative overflow-hidden pt-12 pb-8 lg:pt-14 lg:pb-8 bg-light-bg dark:bg-navy-deep">
         
-        {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-125 h-125 bg-pink-city/5 rounded-full blur-3xl pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-75 h-75 bg-pink-city/5 rounded-full blur-3xl pointer-events-none"></div>
+        {/* Decorative elements & Parallax Floaters */}
+        <div className="absolute top-0 right-0 w-125 h-125 bg-pink-city/5 rounded-full blur-3xl pointer-events-none animate-parallax-drift"></div>
+        <div className="absolute bottom-0 left-0 w-75 h-75 bg-pink-city/5 rounded-full blur-3xl pointer-events-none animate-parallax-drift"></div>
+
+        {/* Floating Parallax Live Transit Chips */}
+        <div className="absolute top-10 left-8 hidden lg:flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-navy-card/80 backdrop-blur-md border border-light-border dark:border-navy-border/40 shadow-xs animate-float-slow select-none pointer-events-none z-20">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span className="text-xs font-semibold text-foreground/80">Pink Line: 100% Operational</span>
+        </div>
+        <div className="absolute bottom-12 right-12 hidden lg:flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-navy-card/80 backdrop-blur-md border border-light-border dark:border-navy-border/40 shadow-xs animate-float-reverse select-none pointer-events-none z-20">
+          <span className="w-2 h-2 rounded-full bg-brand-pink animate-beacon-ping"></span>
+          <span className="text-xs font-semibold text-brand-pink">1.7K+ Daily Commuters Guided</span>
+        </div>
 
         {/* Jali pattern background grid */}
         <div className="absolute inset-0 jali-screen pointer-events-none opacity-20"></div>
@@ -443,7 +466,7 @@ export default function Home() {
 
               <h1 className="font-heading font-extrabold text-4xl sm:text-6xl text-slate-900 dark:text-text-primary tracking-tight leading-none">
                 {isEn ? "Explore Jaipur" : "जयपुर मेट्रो यात्रा"}{" "}<br className="hidden sm:inline" />
-                <span className="bg-linear-to-r from-brand-pink via-pink-city to-brand-pink-dark bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-brand-pink via-pink-city to-brand-pink-dark bg-clip-text text-transparent animate-text-shimmer inline-block">
                   {isEn ? "Smarter & Offline" : "स्मार्ट और ऑफ़लाइन"}
                 </span>
               </h1>
@@ -458,7 +481,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                 <Link
                   href="/simulation"
-                  className="w-53.5 h-13 bg-brand-pink hover:bg-brand-pink-dark text-white rounded-xl text-sm font-bold shadow-lg shadow-brand-pink/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center space-x-2 border-none cursor-pointer shrink-0"
+                  className="w-53.5 h-13 bg-brand-pink hover:bg-brand-pink-dark text-white rounded-xl text-sm font-bold shadow-lg shadow-brand-pink/20 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center space-x-2 border-none cursor-pointer shrink-0 btn-magnetic tap-ripple"
                 >
                   <TrainIcon className="w-4.5 h-4.5" />
                   <span>{isEn ? "Try Web Simulator" : "वेब सिम्युलेटर आज़माएं"}</span>
@@ -468,7 +491,7 @@ export default function Home() {
                   href="https://play.google.com/store/apps/details?id=co.median.android.nmdabkl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-53.5 h-13 hover:scale-[1.05] active:scale-[0.95] transition-all shrink-0 inline-flex items-center justify-center"
+                  className="w-53.5 h-13 hover:scale-[1.05] active:scale-[0.95] transition-all shrink-0 inline-flex items-center justify-center btn-magnetic"
                 >
                   <Image
                     src="/assets/icons/google-play.svg"
@@ -485,14 +508,17 @@ export default function Home() {
                 <span className="flex items-center space-x-1.5"><Check className="w-4 h-4 text-emerald-500" /> <span>{isEn ? "Offline SQLite Database" : "ऑफ़लाइन SQLite डेटाबेस"}</span></span>
                 <span className="flex items-center space-x-1.5"><Check className="w-4 h-4 text-emerald-500" /> <span>{isEn ? "No Ads or Permissions" : "विज्ञापन और ट्रैकिंग रहित"}</span></span>
               </div>
+
+              {/* Mobile-Only Fast Native Transit Hub */}
+              <MobileTransitHub />
             </motion.div>
 
-            {/* Right Column: Real Mobile App Preview Card using PhoneMockup */}
+            {/* Desktop Only: Real Mobile App Preview Card using PhoneMockup */}
             <motion.div 
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="lg:col-span-5 flex justify-center py-4 lg:-mt-14 lg:mb-0 relative"
+              className="hidden lg:flex lg:col-span-5 justify-center py-4 lg:-mt-14 lg:mb-0 relative"
             >
               {/* Soft ambient glow background */}
               <div className="absolute -inset-10 bg-linear-to-tr from-brand-pink/15 via-pink-city/10 to-brand-pink-dark/15 blur-[90px] rounded-full pointer-events-none"></div>
@@ -515,8 +541,8 @@ export default function Home() {
         <div className="bg-white dark:bg-navy-card border border-light-border dark:border-navy-border/40 rounded-3xl p-8 lg:p-12 shadow-xl shadow-slate-200/40 dark:shadow-none">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="space-y-2">
-              <p className="font-heading font-extrabold text-3xl sm:text-5xl text-brand-pink tracking-tight">
-                1.3k+
+              <p className="font-heading font-extrabold text-3xl sm:text-5xl text-brand-pink tracking-tight animate-neon-text">
+                {statistics.downloads}
               </p>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-text-secondary font-bold uppercase tracking-wider">{t("statsDownloads")}</p>
             </div>
@@ -574,7 +600,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.05 }}
-                  className="bg-linear-to-br from-brand-pink to-brand-pink-dark text-white p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between min-h-55 shadow-lg shadow-brand-pink/20"
+                  className="bg-linear-to-br from-brand-pink to-brand-pink-dark text-white p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between min-h-55 shadow-lg shadow-brand-pink/20 card-tilt-hover glass-glare animate-border-glow"
                 >
                   <div>
                     <span className="text-xs font-bold text-white/80 tracking-widest uppercase mb-2 block font-heading">{item.num} / {item.title}</span>
@@ -582,7 +608,7 @@ export default function Home() {
                     <p className="text-xs text-white/90 leading-relaxed font-sans">{item.desc}</p>
                   </div>
                   {item.link && (
-                    <Link href={item.link} className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 bg-white text-brand-pink-dark font-extrabold rounded-xl text-xs shadow-md transition-all hover:scale-[1.02] mt-4 border-none cursor-pointer w-fit">
+                    <Link href={item.link} className="inline-flex items-center justify-center space-x-2 px-4 py-2.5 bg-white text-brand-pink-dark font-extrabold rounded-xl text-xs shadow-md transition-all hover:scale-[1.02] mt-4 border-none cursor-pointer w-fit btn-magnetic tap-ripple">
                       <span>{item.linkText}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
@@ -598,7 +624,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="bg-white dark:bg-navy-card p-8 rounded-3xl border border-light-border dark:border-navy-border/40 relative overflow-hidden flex flex-col justify-between min-h-55 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+                className="bg-white dark:bg-navy-card p-8 rounded-3xl border border-light-border dark:border-navy-border/40 relative overflow-hidden flex flex-col justify-between min-h-55 shadow-sm hover:shadow-md transition-all duration-300 card-tilt-hover glass-glare"
               >
                 <div>
                   <span className="text-xs font-bold text-brand-pink tracking-widest uppercase mb-2 block font-heading">{item.num} / {item.title}</span>

@@ -4,23 +4,26 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
-import { Train, Info, Heart, ArrowRight, ShieldCheck, Download, Users, Signal, Star } from "lucide-react";
+import { Train, Info, Heart, ArrowRight, ShieldCheck, Download, Users, Signal } from "lucide-react";
 import GooglePreferredSource from "@/components/GooglePreferredSource";
 
 export default function Footer() {
   const { t, language } = useLanguage();
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = React.useState(2026);
+  React.useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
   const isEn = language === "en";
 
   const quickLinks = [
     { href: "/", label: t("navHome") },
     { href: "/journey-planner", label: t("navPlanner") },
-    { href: "/simulation", label: t("navSimulator") },
-    { href: "/metro-stations", label: t("navStations") },
     { href: "/metro-map", label: t("navMap") },
-    { href: "/explore-jaipur", label: t("navExplore") },
+    { href: "/metro-stations", label: t("navStations") },
     { href: "/fare-calculator", label: t("navFareCalculator") },
+    { href: "/smart-card", label: isEn ? "Smart Card & Pass" : "स्मार्ट कार्ड एवं पास" },
     { href: "/timings", label: t("navTimingsLink") },
+    { href: "/explore-jaipur", label: t("navExplore") },
     { href: "/features", label: t("navFeatures") },
   ];
 
@@ -31,6 +34,7 @@ export default function Footer() {
     { href: "/jaipur-metro-fare", label: isEn ? "Ticket Prices & Fares" : "टिकट किराया सूची" },
     { href: "/jaipur-metro-timings", label: isEn ? "First & Last Train Timings" : "ट्रेन का समय सारणी" },
     { href: "/jaipur-metro-tourist-places", label: isEn ? "Tourist Places By Metro" : "मेट्रो से घूमने की जगह" },
+    { href: "/smart-card", label: isEn ? "Smart Card Guide" : "स्मार्ट कार्ड गाइड" },
   ];
 
   const infoLinks = [
@@ -72,7 +76,7 @@ export default function Footer() {
                 ? "The premier companion guide to navigating the Jaipur Metro system. Fast, modern, offline-capable, and designed with travelers in mind."
                 : "जयपुर मेट्रो प्रणाली को नेविगेट करने के लिए प्रमुख गाइड। तेज, आधुनिक, ऑफ़लाइन-सक्षम, और यात्रियों को ध्यान में रखकर तैयार की गई है।"}
             </p>
-            <div className="space-y-1 text-xs text-slate-400">
+            <div className="space-y-1.5 text-xs text-slate-400">
               <div>
                 <strong>{isEn ? "Email Support:" : "ईमेल समर्थन:"}</strong>{" "}
                 <a href="mailto:tusharjaincontact09@gmail.com" className="text-brand-pink hover:underline">
@@ -168,7 +172,7 @@ export default function Footer() {
                 <Download className="w-4 h-4 text-brand-pink shrink-0" />
                 <div>
                   <p className="text-[10px] text-slate-500 uppercase font-bold leading-none">{isEn ? "Downloads" : "डाउनलोड"}</p>
-                  <p className="text-xs font-semibold text-slate-200">1.3k+</p>
+                  <p className="text-xs font-semibold text-slate-200">1.7k+</p>
                 </div>
               </div>
               <div className="p-3 bg-navy-card/40 rounded-xl border border-navy-border/40 flex items-center space-x-2">

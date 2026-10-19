@@ -3,10 +3,10 @@
 import React, { useState, useEffect } from "react";
 import { useTheme } from "@/context/ThemeContext";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Train,
-  MapPin,
   Navigation,
   Shield,
   Clock,
@@ -63,21 +63,6 @@ interface StepConfig {
   step: SimStep;
   duration: number;
 }
-
-// Stations list matching JMRC Line 1
-const STATIONS = [
-  { name: "Mansarovar", hindi: "मानसरोवर", type: "Elevated", facilities: ["Parking", "Toilet", "Lift", "Escalator"] },
-  { name: "New Aatish Market", hindi: "नया आतिश मार्केट", type: "Elevated", facilities: ["Toilet", "Lift"] },
-  { name: "Vivek Vihar", hindi: "विवेक विहार", type: "Elevated", facilities: ["Parking", "Toilet", "Lift"] },
-  { name: "Shyam Nagar", hindi: "श्याम नगर", type: "Elevated", facilities: ["Toilet", "Lift", "Escalator"] },
-  { name: "Ram Nagar", hindi: "राम नगर", type: "Elevated", facilities: ["Toilet", "Lift"] },
-  { name: "Civil Lines", hindi: "सिविल लाइन्स", type: "Elevated", facilities: ["Parking", "Toilet", "Lift", "Escalator"] },
-  { name: "Railway Station", hindi: "रेलवे स्टेशन", type: "Elevated", facilities: ["Toilet", "Lift", "Escalator", "Connectivity"] },
-  { name: "Sindhi Camp", hindi: "सिंधी कैंप", type: "Elevated", facilities: ["Toilet", "Lift", "Escalator", "Connectivity"] },
-  { name: "Chandpole", hindi: "चांदपोल", type: "Underground", facilities: ["Toilet", "Lift"] },
-  { name: "Chhoti Chaupar", hindi: "छोटी चौपड़", type: "Underground", facilities: ["Toilet", "Lift", "Escalator"] },
-  { name: "Badi Chaupar", hindi: "बड़ी चौपड़", type: "Underground", facilities: ["Toilet", "Lift", "Escalator"] },
-];
 
 export default function PhoneMockup() {
   const { theme: siteTheme } = useTheme();
@@ -228,7 +213,7 @@ export default function PhoneMockup() {
 
   return (
     <motion.div
-      className={`relative mx-auto w-71.25 h-145 sm:w-78.75 sm:h-157.5 rounded-[48px] border-10 border-slate-900 dark:border-slate-800 bg-slate-950 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.55)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.9)] overflow-hidden transition-colors duration-300`}
+      className={`relative mx-auto w-71.25 h-145 sm:w-78.75 sm:h-157.5 max-w-[calc(100vw-2rem)] rounded-[48px] border-10 border-slate-900 dark:border-slate-800 bg-slate-950 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.55)] dark:shadow-[0_30px_80px_-15px_rgba(0,0,0,0.9)] overflow-hidden transition-colors duration-300`}
       initial={{ y: 0, opacity: 1 }}
       animate={{ y: 0, opacity: 1 }}
     >
@@ -416,8 +401,8 @@ function AppHeader({
         isDark ? "bg-[#0d1324] border-white/5" : "bg-white border-slate-100"
       }`}
     >
-      <div className="flex items-center space-x-2">
-        <div className="relative w-6 h-6 rounded-lg overflow-hidden border border-white/10">
+      <Link href="/" title="Jaipur Ride Home" className="flex items-center space-x-2 group cursor-pointer">
+        <div className="relative w-6 h-6 rounded-lg overflow-hidden border border-white/10 group-hover:scale-105 transition-transform">
           <Image
             src="/logo1.png"
             alt="Logo"
@@ -442,7 +427,7 @@ function AppHeader({
             Metro Transit Guide
           </p>
         </div>
-      </div>
+      </Link>
 
       <div className="flex items-center space-x-1.5">
         {/* Animated toggle indicator */}
@@ -760,7 +745,7 @@ function LiveJourneyOverlay({
 }: {
   simStep: SimStep;
   isDark: boolean;
-  statusBarTime: string;
+  statusBarTime?: string;
 }) {
   const getProgress = () => {
     switch (simStep) {
@@ -823,7 +808,7 @@ function LiveJourneyOverlay({
         <span className={`text-[8px] px-2 py-0.5 rounded-full font-bold ${
           isDark ? "bg-white/10 text-white" : "bg-slate-100 text-slate-700 border border-slate-200"
         }`}>
-          GPS Tracking
+          {statusBarTime ? `${statusBarTime} • GPS Tracking` : "GPS Tracking"}
         </span>
       </div>
 
@@ -1366,14 +1351,22 @@ function SafetyViewTab({ isDark }: { isDark: boolean }) {
                 </div>
                 <div className="min-w-0">
                   <h4 className="text-[9px] font-extrabold truncate">{contact.name}</h4>
-                  <p className="text-[7.5px] text-slate-400 font-medium truncate">
+                  <a
+                    href={`tel:${contact.num.replace(/[^0-9]/g, "")}`}
+                    className="text-[7.5px] text-slate-400 hover:text-brand-pink font-medium truncate block"
+                  >
                     {contact.subtitle} • {contact.num}
-                  </p>
+                  </a>
                 </div>
               </div>
-              <button className="w-7 h-7 bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/20 text-emerald-500 rounded-lg flex items-center justify-center shrink-0 cursor-pointer">
+              <a
+                href={`tel:${contact.num.replace(/[^0-9]/g, "")}`}
+                className="w-7 h-7 bg-emerald-500/10 hover:bg-emerald-500/20 active:scale-95 border border-emerald-500/20 text-emerald-500 rounded-lg flex items-center justify-center shrink-0 cursor-pointer transition-all"
+                title={`Call ${contact.name}: ${contact.num}`}
+                aria-label={`Call ${contact.name}`}
+              >
                 <Phone className="w-3.5 h-3.5" />
-              </button>
+              </a>
             </div>
           );
         })}
