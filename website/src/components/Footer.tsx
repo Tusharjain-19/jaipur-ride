@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
-import { Train, Info, Heart, ArrowRight, ShieldCheck, Download, Users, Signal } from "lucide-react";
+import { Train, Info, Heart, ArrowRight, ShieldCheck, Download, Users, Signal, BookOpen } from "lucide-react";
 import GooglePreferredSource from "@/components/GooglePreferredSource";
 
 export default function Footer() {
@@ -28,7 +28,7 @@ export default function Footer() {
   ];
 
   const seoGuides = [
-    { href: "/blog", label: isEn ? "Jaipur Transit Blog" : "जयपुर ट्रांजिट ब्लॉग" },
+    { href: "/blog", label: isEn ? "Transit Blog & Orange Line News" : "ट्रांजिट ब्लॉग एवं ऑरेंज लाइन न्यूज़" },
     { href: "/jaipur-metro", label: isEn ? "Jaipur Metro Hub" : "जयपुर मेट्रो हब" },
     { href: "/jaipur-metro-route", label: isEn ? "Pink Line Route & Map" : "पिंक लाइन रूट और नक्शा" },
     { href: "/jaipur-metro-fare", label: isEn ? "Ticket Prices & Fares" : "टिकट किराया सूची" },
@@ -95,6 +95,16 @@ export default function Footer() {
               {isEn
                 ? "Not affiliated with JMRC (Jaipur Metro Rail Corporation). Fares and timings are estimates for guidance only."
                 : "JMRC (जयपुर मेट्रो रेल कॉर्पोरेशन) से संबद्ध नहीं है। किराए और समय केवल मार्गदर्शन के लिए अनुमान हैं।"}
+            </div>
+            <div className="pt-2">
+              <Link
+                href="/blog"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-pink hover:bg-brand-pink-dark text-white font-extrabold text-xs uppercase tracking-wider shadow-md shadow-brand-pink/20 transition-all hover:scale-[1.02]"
+              >
+                <BookOpen className="w-4 h-4 shrink-0" />
+                <span>{isEn ? "Read Transit Blog & Orange Line News" : "ट्रांजिट ब्लॉग और ऑरेंज लाइन न्यूज़ पढ़ें"}</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </Link>
             </div>
           </div>
 

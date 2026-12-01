@@ -76,4 +76,19 @@ A:
 - High-Definition Interactive Metro Map: https://jaipurride.vercel.app/metro-map
 - Station Directory & Accessibility: https://jaipurride.vercel.app/metro-stations
 - Jaipur Tourism & Sightseeing Guide: https://jaipurride.vercel.app/explore-jaipur
+- Transit Blog & Orange Line Newsroom (111,000+ Words): https://jaipurride.vercel.app/blog
 - Android Google Play APK: https://jaipurride.vercel.app/download
+
+## Jaipur Metro Phase 2 — Orange Line (2026 Official Launch & News)
+- Corridor: North–South Corridor from Prahladpura (Sitapura) to Todi Mod (Sikar Road)
+- Total Length & Stations: ~41.0 km, 36 stations (34 elevated, 2 underground near Sanganer & Jaipur International Airport)
+- Estimated Cost & Agency: ₹13,037.66 Crore executed by Rajasthan Metro Rail Corporation Limited (RMRCL — 50:50 GoI & Govt of Rajasthan JV)
+- Key 2026 Milestones: Union Cabinet approval on April 8, 2026; PM Narendra Modi laid foundation stone on July 4, 2026; Sitapura Depot & 12-km Prahladpura–Pinjrapol Gaushala priority stretch mobilized.
+- Target Completion: September 2031 (with Tonk Road priority stretch eyeing 2029–2030 phased rollout)
+- Primary Pink Line Interchange: Chandpole (J09 / O24) and Khasa Kothi / Station Road corridor (O23)
+- Deep-Dive Orange Line Guides:
+  - Complete Orange Line Guide: https://jaipurride.vercel.app/blog/jaipur-metro-orange-line-phase-2-complete-guide-2026
+  - 2026 Orange Line & Phase 1C/1D News: https://jaipurride.vercel.app/blog/jaipur-metro-orange-line-news-2026-timeline-updates
+  - All 36 Orange Line Stations Directory: https://jaipurride.vercel.app/blog/jaipur-metro-orange-line-all-36-stations-directory-geo-guide
+  - Jaipur Airport Underground Station (O12): https://jaipurride.vercel.app/blog/jaipur-airport-to-city-orange-line-underground-transit-guide
+  - Phase 1C (Transport Nagar) & 1D (Ajmer Road 200 Ft Bypass): https://jaipurride.vercel.app/blog/jaipur-metro-pink-line-phase-1c-1d-extensions-2026-2028

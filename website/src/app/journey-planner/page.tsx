@@ -12,7 +12,14 @@ export const metadata: Metadata = {
     "jaipur metro route tracker",
     "जयपुर मेट्रो रूट प्लानर",
     "जयपुर मेट्रो यात्रा प्लानर"
-  ]
+  ],
+  alternates: {
+    canonical: "https://jaipurride.vercel.app/journey-planner",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function JourneyPlannerPage() {

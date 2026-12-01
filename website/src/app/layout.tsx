@@ -1,15 +1,27 @@
 import type { Metadata } from "next";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { Providers } from "@/components/Providers";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import SeoCrawlerIndex from "@/components/SeoCrawlerIndex";
 import AppDownloadBanner from "@/components/AppDownloadBanner";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import CustomCursor from "@/components/CustomCursor";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import Script from "next/script";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -152,9 +164,26 @@ export default function RootLayout({
         "description": "Companion guide app for navigating Jaipur Metro Pink Line with offline routing, station listings, ticket pricing, and tourist guides with 1.7K+ active commuters."
       },
       {
+        "@type": "Organization",
+        "@id": "https://jaipurride.vercel.app/#organization",
+        "name": "Jaipur Ride",
+        "url": "https://jaipurride.vercel.app",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://jaipurride.vercel.app/logo1.png",
+          "width": 512,
+          "height": 512
+        },
+        "email": "tusharjaincontact09@gmail.com",
+        "sameAs": [
+          "https://jaipurmetro.xyz",
+          "https://play.google.com/store/apps/details?id=co.median.android.nmdabkl"
+        ]
+      },
+      {
         "@type": "TransitSystem",
-        "name": "Jaipur Metro (Pink Line)",
-        "description": "Rapid transit rail network in Jaipur, Rajasthan, connecting Mansarovar (J01) to Badi Chaupar (J11) over 11.3 kilometers.",
+        "name": "Jaipur Metro (Pink Line & Phase 2 Orange Line)",
+        "description": "Rapid transit rail network in Jaipur, Rajasthan, spanning the operational 11.97 km East-West Pink Line (Mansarovar J01 to Badi Chaupar J11) with Phase 1C/1D extensions under construction, and the newly launched 41 km North-South Phase 2 Orange Line (Prahladpura to Todi Mod, 36 stations, ₹13,037.66 crore).",
         "areaServed": {
           "@type": "City",
           "name": "Jaipur",
@@ -171,6 +200,14 @@ export default function RootLayout({
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Jaipur Metro operates daily from 05:50 AM (first train from Mansarovar) and 06:20 AM (first train from Badi Chaupar) until 10:50 PM. Train frequency is every 5-7 minutes during peak office hours and 8-10 minutes during non-peak hours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Jaipur Metro Orange Line (Phase 2) route, stations, and launch news?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Jaipur Metro Orange Line (Phase 2) is a 41 km North-South corridor from Prahladpura (Sitapura) to Todi Mod with 36 stations (34 elevated, 2 underground near Jaipur International Airport) at an estimated cost of ₹13,037.66 crore. Approved by the Union Cabinet on April 8, 2026 with foundation stone laid on July 4, 2026, it connects Sitapura, Airport, Tonk Road, SMS Hospital, Chandpole/Khasa Kothi interchange, Ambabari, Vidhyadhar Nagar, and VKIA, with target completion by September 2031."
             }
           },
           {
@@ -229,7 +266,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="h-full antialiased overflow-x-hidden"
+      className={`${inter.variable} ${outfit.variable} h-full antialiased overflow-x-hidden`}
       suppressHydrationWarning
     >
       <head>
@@ -240,7 +277,7 @@ export default function RootLayout({
         <meta name="geo.placename" content="Jaipur, Rajasthan, India" />
         <meta name="geo.position" content="26.9124;75.7873" />
         <meta name="ICBM" content="26.9124, 75.7873" />
-        <meta name="keywords" content="Jaipur Ride, best metro app jaipur, jaipur metro route, jaipur metro map, jaipur metro timings, jaipur metro fare, jaipur metro stations, geo map jaipur metro, route planner" />
+        <meta name="keywords" content="Jaipur Ride, best metro app jaipur, jaipur metro route, jaipur metro map, jaipur metro timings, jaipur metro fare, jaipur metro stations, jaipur metro orange line, jaipur metro phase 2, geo map jaipur metro, route planner" />
         <link rel="alternate" href="https://jaipurmetro.xyz" hrefLang="hi-IN" />
         <link rel="alternate" href="https://jaipurride.vercel.app" hrefLang="en-IN" />
         <Script
@@ -277,15 +314,12 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1 w-full overflow-x-hidden max-w-full pb-16 md:pb-0">{children}</main>
           <Footer />
-          <SeoCrawlerIndex />
           <AppDownloadBanner />
           <MobileBottomNav />
         </Providers>
         <Analytics />
-        <Script
-          id="json-ld-layout"
+        <script
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </body>

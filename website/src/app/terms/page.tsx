@@ -4,6 +4,13 @@ import { Scale, Train, Info } from "lucide-react";
 export const metadata = {
   title: "Terms & Conditions - Jaipur Ride",
   description: "Read our Terms and Conditions. Understand fare calculation estimates, JMRC disclaimer parameters, and simulator usage rules.",
+  alternates: {
+    canonical: "https://jaipurride.vercel.app/terms",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function TermsAndConditions() {

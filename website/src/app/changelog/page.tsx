@@ -3,6 +3,13 @@ import React from "react";
 export const metadata = {
   title: "Changelog - Jaipur Ride",
   description: "Read version logs of Jaipur Ride. Track native Capacitor shifts, timing updates, and offline assets sync notes.",
+  alternates: {
+    canonical: "https://jaipurride.vercel.app/changelog",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function ChangelogPage() {

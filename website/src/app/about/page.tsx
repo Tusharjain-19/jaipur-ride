@@ -4,6 +4,13 @@ import { Target, ShieldCheck, Milestone } from "lucide-react";
 export const metadata = {
   title: "About Jaipur Ride - Our Story & Roadmap",
   description: "Learn about the mission, history, and development timeline of Jaipur Ride. Check out our upcoming Phase 2 multi-line and admin integration roadmap.",
+  alternates: {
+    canonical: "https://jaipurride.vercel.app/about",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function AboutPage() {

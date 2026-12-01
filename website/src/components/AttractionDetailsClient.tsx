@@ -364,6 +364,77 @@ export default function AttractionDetailsClient({ attraction, station, related }
             ))}
           </ol>
         </div>
+
+        <hr className="border-light-border dark:border-navy-border/20" />
+
+        {/* Fare & Travel Matrix from Key Pink Line Stations */}
+        <div className="space-y-3">
+          <h3 className="font-heading font-bold text-base text-foreground flex items-center space-x-2">
+            <Ticket className="w-4 h-4 text-brand-pink" />
+            <span>
+              {isEn
+                ? `Metro Fare & Travel Time to ${attraction.name} (${nearestStationName?.en || nearestStationId})`
+                : `${attraction.nameHi} (${nearestStationName?.hi || nearestStationId}) के लिए मेट्रो किराया और समय`}
+            </span>
+          </h3>
+          <div className="overflow-x-auto rounded-2xl border border-light-border dark:border-navy-border/30">
+            <table className="w-full text-left text-xs font-sans border-collapse">
+              <thead>
+                <tr className="bg-light-accent/50 dark:bg-navy-card border-b border-light-border dark:border-navy-border/30 font-heading font-bold text-foreground">
+                  <th className="p-3">Origin Metro Station</th>
+                  <th className="p-3">Stops</th>
+                  <th className="p-3">Est. Metro Time</th>
+                  <th className="p-3">Token / Smart Card</th>
+                  <th className="p-3">Station Guide</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-light-border dark:divide-navy-border/20 text-foreground/80">
+                {(["J01", "J06", "J07", "J08", "J09", "J11"] as const).map((origId) => {
+                  const sCount = getStopCount(origId);
+                  const estMin = Math.max(2, sCount * 2 + 1);
+                  const tokenFare = sCount <= 2 ? 10 : sCount <= 5 ? 15 : sCount <= 8 ? 25 : 30;
+                  const cardFare = (tokenFare * 0.9).toFixed(1).replace(/\.0$/, "");
+                  return (
+                    <tr key={origId} className="hover:bg-light-accent/20 dark:hover:bg-navy-card/20">
+                      <td className="p-3 font-semibold text-foreground">
+                        {stationNames[origId].en} ({origId})
+                      </td>
+                      <td className="p-3">{sCount === 0 ? "Same Station" : `${sCount} stops`}</td>
+                      <td className="p-3">{sCount === 0 ? "0 min" : `~${estMin} min`}</td>
+                      <td className="p-3 font-semibold text-emerald-600 dark:text-emerald-400">
+                        {sCount === 0 ? "₹0" : `₹${tokenFare} / ₹${cardFare}`}
+                      </td>
+                      <td className="p-3">
+                        <Link href={`/metro-stations/${origId}`} className="text-brand-pink hover:underline font-bold">
+                          {stationNames[origId].en} Station
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-foreground/65 leading-relaxed">
+            {isEn
+              ? `Upcoming Phase 2 Orange Line (Prahladpura to Todi Mod) will connect Sitapura, Jaipur International Airport (O12), Durgapura, Gandhinagar Jaipur, SMS Hospital, Ambabari, and VKIA directly into Chandpole (${nearestStationId === "J09" ? "same station" : "Pink Line interchange"}), cutting cross-city travel time to ${attraction.name}.`
+              : `आगामी फेज 2 ऑरेंज लाइन (प्रहलादपुरा से टोडी मोड़) सीतापुरा, जयपुर एयरपोर्ट, दुर्गापुरा, एसएमएस अस्पताल और वीकेआईए को सीधे चांदपोल इंटरचेंज से जोड़ेगी।`}
+          </p>
+          <div className="flex flex-wrap gap-3 pt-1 text-xs font-bold">
+            <Link href="/journey-planner" className="text-brand-pink hover:underline">
+              Jaipur Metro Journey Planner →
+            </Link>
+            <Link href="/fare-calculator" className="text-brand-pink hover:underline">
+              Calculate Smart Card Fare →
+            </Link>
+            <Link href="/timings" className="text-brand-pink hover:underline">
+              Check First &amp; Last Train Timings →
+            </Link>
+            <Link href="/metro-map" className="text-brand-pink hover:underline">
+              View Interactive Metro Map →
+            </Link>
+          </div>
+        </div>
       </div>
 
       {/* Landmark FAQs Section */}

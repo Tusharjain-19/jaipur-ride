@@ -26,10 +26,19 @@ interface Attraction {
   descriptionHi: string;
 }
 
+const DUPLICATE_ATTRACTION_IDS = new Set([
+  "sms_hospital_2",
+  "patrika_gate_2",
+  "jaipur_junction_heritage_2",
+  "sindhi_camp_bus_2",
+]);
+
 export async function generateStaticParams() {
-  return tourismData.map((att) => ({
-    id: att.id,
-  }));
+  return tourismData
+    .filter((att) => !DUPLICATE_ATTRACTION_IDS.has(att.id))
+    .map((att) => ({
+      id: att.id,
+    }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -91,10 +100,15 @@ export default async function AttractionDetailPage({ params }: { params: Promise
   // Find nearest station info
   const station = stationsData.find((s) => s.id === attraction.stationId);
 
-  // Find related attractions (same type or near same station)
+  // Find related attractions (same type or near same station, excluding duplicate slugs)
   const related = attractions
-    .filter((a) => a.id !== attraction.id && (a.stationId === attraction.stationId || a.type === attraction.type))
-    .slice(0, 3);
+    .filter(
+      (a) =>
+        a.id !== attraction.id &&
+        !DUPLICATE_ATTRACTION_IDS.has(a.id) &&
+        (a.stationId === attraction.stationId || a.type === attraction.type)
+    )
+    .slice(0, 6);
 
   // Stop calculations for directions
   const stopIndex: Record<string, number> = {

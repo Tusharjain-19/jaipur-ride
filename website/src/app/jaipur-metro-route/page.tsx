@@ -61,7 +61,7 @@ export default function JaipurMetroRoutePage() {
       {/* Answer First */}
       <AnswerFirstBox
         title="Jaipur Metro Route Summary"
-        content="Jaipur Metro Pink Line covers 11 stations: Mansarovar, New Aishbagh, Vivek Vihar, Shyam Nagar, Ram Nagar, Civil Lines, Railway Station, Sindhi Camp, Chandpole, Chhoti Chaupar, and Badi Chaupar. Total distance is 11.97 km."
+        content="Jaipur Metro Pink Line (Line 1) covers 11 operational stations: Mansarovar, New Aatish Market, Vivek Vihar, Shyam Nagar, Ram Nagar, Civil Lines, Railway Station, Sindhi Camp, Chandpole, Chhoti Chaupar, and Badi Chaupar (11.97 km). Extensions Phase 1C (Transport Nagar) and 1D (Ajmer Road) plus Phase 2 Orange Line (41 km, 36 stations from Prahladpura to Todi Mod) are under active development."
       />
 
       {/* Interactive Map Link Box */}

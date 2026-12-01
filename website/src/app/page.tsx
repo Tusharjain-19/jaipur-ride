@@ -3,12 +3,10 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import Script from "next/script";
 import { motion } from "framer-motion";
 import statistics from "@/data/statistics.json";
 import faqData from "@/data/faq.json";
 import tourismData from "@/data/tourism.json";
-import seoDb from "@/data/seo-knowledge-base.json";
 import { useLanguage } from "@/context/LanguageContext";
 import dynamic from "next/dynamic";
 import MobileTransitHub from "@/components/MobileTransitHub";
@@ -217,14 +215,14 @@ export default function Home() {
               "text": isEn ? faq.answer : faq.answerHi
             }
           })),
-          ...seoDb.data.geoSearchPrompts.slice(0, 15).map((q, idx) => ({
+          {
             "@type": "Question",
-            "name": q,
+            "name": "What is the Jaipur Metro Phase 2 Orange Line route and 2026 status?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": seoDb.data.longTailQueries[idx]
+              "text": "Jaipur Metro Phase 2 (Orange Line) is a 41 km North-South corridor connecting Prahladpura (Sitapura) to Todi Mod via 36 stations including Jaipur International Airport, Durgapura, Gandhinagar Jaipur, SMS Hospital, Chandpole/Khasa Kothi interchange, Ambabari, Vidhyadhar Nagar, and VKIA. Union Cabinet approved it on April 8, 2026 and the foundation stone was laid on July 4, 2026 with a target completion of September 2031."
             }
-          }))
+          }
         ]
       }
     ]
@@ -457,9 +455,9 @@ export default function Home() {
             
             {/* Left Column: Core pitch */}
             <motion.div 
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
               className="lg:col-span-7 space-y-6 text-center lg:text-left"
             >
 
@@ -1072,10 +1070,59 @@ export default function Home() {
         </div>
       </section>
 
-      <Script
-        id="json-ld-home"
+      {/* 10. COMPLETE STATION & TRANSIT QUICK DIRECTORY */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="bg-white dark:bg-navy-card rounded-3xl border border-light-border dark:border-navy-border/40 p-6 sm:p-8 shadow-sm space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h2 className="font-heading font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white">
+              {isEn ? "All 11 Jaipur Metro Pink Line Stations & Quick Guides" : "जयपुर मेट्रो पिंक लाइन के सभी 11 स्टेशन एवं गाइड"}
+            </h2>
+            <Link href="/metro-stations" className="text-xs font-bold text-brand-pink hover:underline">
+              {isEn ? "Full Station Directory →" : "संपूर्ण स्टेशन सूची →"}
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs">
+            {Object.entries(stationNamesMap).map(([code, names]) => (
+              <Link
+                key={code}
+                href={`/metro-stations/${code}`}
+                className="px-3.5 py-2.5 rounded-xl bg-light-bg dark:bg-navy-deep border border-light-border/70 dark:border-navy-border/30 hover:border-brand-pink hover:text-brand-pink transition-colors font-semibold truncate"
+              >
+                {code}: {isEn ? `${names.en} Metro Station` : `${names.hi} मेट्रो स्टेशन`}
+              </Link>
+            ))}
+          </div>
+          <div className="pt-2 border-t border-light-border/60 dark:border-navy-border/30 flex flex-wrap gap-4 text-xs font-bold">
+            <Link href="/timings" className="text-brand-pink hover:underline">
+              {isEn ? "Jaipur Metro Timings Today" : "जयपुर मेट्रो समय सारणी"}
+            </Link>
+            <Link href="/metro-map" className="text-brand-pink hover:underline">
+              {isEn ? "HD Pink Line Metro Map" : "जयपुर मेट्रो एचडी मैप"}
+            </Link>
+            <Link href="/features" className="text-brand-pink hover:underline">
+              {isEn ? "Offline App Features" : "ऑफ़लाइन ऐप विशेषताएं"}
+            </Link>
+            <Link href="/contact" className="text-brand-pink hover:underline">
+              {isEn ? "Contact & Support" : "संपर्क एवं सहायता"}
+            </Link>
+            <Link href="/jaipur-metro" className="text-brand-pink hover:underline">
+              {isEn ? "Jaipur Metro Travel Hub" : "जयपुर मेट्रो ट्रैवल हब"}
+            </Link>
+            <Link href="/explore-jaipur/albert_hall_museum" className="text-brand-pink hover:underline">
+              {isEn ? "Albert Hall Museum Metro Guide" : "अल्बर्ट हॉल संग्रहालय मेट्रो गाइड"}
+            </Link>
+            <Link href="/explore-jaipur/nahargarh_fort" className="text-brand-pink hover:underline">
+              {isEn ? "Nahargarh Fort Metro Route" : "नाहरगढ़ किला मेट्रो रूट"}
+            </Link>
+            <Link href="/explore-jaipur/birla_mandir" className="text-brand-pink hover:underline">
+              {isEn ? "Birla Mandir Nearest Metro" : "बिरला मंदिर निकटतम मेट्रो"}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <script
         type="application/ld+json"
-        strategy="afterInteractive"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaMarkup) }}
       />
     </div>

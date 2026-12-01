@@ -14,7 +14,14 @@ export const metadata: Metadata = {
     "जयपुर मेट्रो किराया",
     "जयपुर मेट्रो टिकट प्राइस",
     "जयपुर मेट्रो स्मार्ट कार्ड"
-  ]
+  ],
+  alternates: {
+    canonical: "https://jaipurride.vercel.app/fare-calculator",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function FareCalculatorPage() {
